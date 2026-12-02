@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김동은 | Code Your Journey — 개인 포트폴리오</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-soft: #f5f8ff;
+      --bg-card: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --brand-blue: #1e5eff;
+      --brand-indigo: #3b49df;
+      --brand-cyan: #00b8d9;
+      --brand-navy: #0f172a;
+      --heading-color: #0f172a;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #9ca3af;
+      --border-light: #e5e7eb;
+      --pill-bg: #eef4ff;
+      --pill-text: #1e5eff;
+      --sub-badge-bg: #f3f4f6;
+      --emblem-bg: linear-gradient(135deg, #eef4ff 0%, #e0e7ff 100%);
+      --emblem-border: #dbeafe;
+      --btn-header-bg: #0f172a;
+      --btn-header-text: #ffffff;
+      --modal-backdrop: rgba(15, 23, 42, 0.6);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(30, 94, 255, 0.10);
+      --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.22);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    body.theme-dark {
+      --bg-primary: #0b1120;
+      --bg-soft: #111827;
+      --bg-card: #1e293b;
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --brand-blue: #60a5fa;
+      --brand-indigo: #818cf8;
+      --brand-cyan: #22d3ee;
+      --brand-navy: #0f172a;
+      --heading-color: #f8fafc;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #64748b;
+      --border-light: #334155;
+      --pill-bg: rgba(96, 165, 250, 0.15);
+      --pill-text: #93c5fd;
+      --sub-badge-bg: #334155;
+      --emblem-bg: linear-gradient(135deg, #1e293b 0%, #1e3a8a 100%);
+      --emblem-border: #334155;
+      --btn-header-bg: #3b82f6;
+      --btn-header-text: #ffffff;
+      --modal-backdrop: rgba(2, 6, 23, 0.78);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.50);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.65;
+      word-break: keep-all;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--heading-color);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e5eff, #00b8d9);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .gnb {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .gnb a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: color 0.2s;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .gnb a:hover,
+    .gnb a.active {
+      color: var(--brand-blue);
+    }
+
+    .gnb a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--brand-blue);
+      border-radius: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .region-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-header {
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--btn-header-bg);
+      color: var(--btn-header-text);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-header:hover {
+      background: #1e5eff;
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO BANNER ================= */
+    .page-header {
+      padding: 48px 0 24px;
+      text-align: center;
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      letter-spacing: -0.03em;
+    }
+
+    .story-banner {
+      margin-top: 24px;
+      border-radius: 28px;
+      padding: 64px 48px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #1e5eff 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .story-banner::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 184, 217, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .banner-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .banner-desc {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    .banner-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 28px;
+    }
+
+    .banner-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ================= SECTION COMMON ================= */
+    section {
+      padding: 76px 0;
+    }
+
+    .sec-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .sec-header h2,
+    .sec-header h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .sec-title-sub {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--text-sub);
+    }
+
+    /* ================= INTRO / KEYWORDS ================= */
+    .section-intro {
+      background: var(--bg-soft);
+      margin-top: 64px;
+      transition: background-color 0.25s ease;
+    }
+
+    .box-world {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .keyword-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .keyword {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
+    }
+
+    .keyword:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-blue);
+    }
+
+    .key-tit strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+    }
+
+    .key-tit span {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--sub-badge-bg);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .key-txt {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .keyword-main {
+      background: linear-gradient(145deg, #1e5eff, #3b49df);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .keyword-main strong {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .keyword-main span {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.6;
+    }
+
+    /* ================= PROFILE / BRAND ================= */
+    .box-brand {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .brand-emblem {
+      height: 200px;
+      border-radius: 20px;
+      background: var(--emblem-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      border: 1px solid var(--emblem-border);
+    }
+
+    .brand-emblem .emblem-code {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--brand-blue);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-emblem .emblem-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin-top: 6px;
+    }
+
+    .brand-dl {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      row-gap: 16px;
+      column-gap: 20px;
+      align-items: baseline;
+    }
+
+    .brand-dl dt {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      padding: 4px 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .brand-dl dd {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* ================= IDENTITY (TECH STACK & VALUES) ================= */
+    .section-identity {
+      background: var(--bg-soft);
+      transition: background-color 0.25s ease;
+    }
+
+    .identity-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .identity-list li {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, background-color 0.25s, border-color 0.25s;
+    }
+
+    .identity-list li:hover {
+      transform: translateY(-4px);
+    }
+
+    .id-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .identity-list li strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin-bottom: 6px;
+    }
+
+    .identity-list li span {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    /* ================= PROJECTS MASONRY / CARD GRID ================= */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #1e5eff;
+      color: #fff;
+      border-color: #1e5eff;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s, border-color 0.25s;
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-blue);
+    }
+
+    .card-image-box {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-image-box.blue-grad {
+      background: linear-gradient(135deg, #1e5eff, #38bdf8);
+    }
+
+    .card-image-box.indigo-grad {
+      background: linear-gradient(135deg, #312e81, #6366f1);
+    }
+
+    .card-image-box.emerald-grad {
+      background: linear-gradient(135deg, #065f46, #10b981);
+    }
+
+    .num-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .detail-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .story-card:hover .detail-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-visual-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card-text-box {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-text-box h4 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      margin-bottom: 8px;
+    }
+
+    .card-text-box p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* ================= PROJECT DETAIL MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.22s ease;
+      position: relative;
+    }
+
+    .modal-overlay.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-banner {
+      position: relative;
+      padding: 36px 32px 28px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+
+    .modal-banner.blue-grad {
+      background: linear-gradient(135deg, #1e5eff, #38bdf8);
+    }
+
+    .modal-banner.indigo-grad {
+      background: linear-gradient(135deg, #312e81, #6366f1);
+    }
+
+    .modal-banner.emerald-grad {
+      background: linear-gradient(135deg, #065f46, #10b981);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.45);
+      color: #ffffff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.6);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .modal-body {
+      padding: 28px 32px 32px;
+    }
+
+    .modal-section {
+      margin-bottom: 24px;
+    }
+
+    .modal-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-section-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pill-text);
+      background: var(--pill-bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .modal-overview {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .modal-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-points li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .modal-points li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--brand-blue);
+      font-weight: 800;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .btn-modal-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #1e5eff;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-modal-github:hover {
+      background: #3b49df;
+      transform: translateY(-1px);
+    }
+
+    .btn-modal-close {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-modal-close:hover {
+      border-color: var(--brand-blue);
+      color: var(--text-main);
+    }
+
+    /* ================= FLOATING BANNER ================= */
+    .floating-banner {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+    }
+
+    .banner-btn-apply {
+      background: #1e5eff;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(30, 94, 255, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .banner-btn-apply:hover {
+      background: #3b49df;
+      transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #070d19;
+      color: #cbd5e1;
+      padding: 56px 0;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .footer-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .footer-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .addr-list li {
+      margin-bottom: 6px;
+      color: #94a3b8;
+    }
+
+    .addr-list .label {
+      display: inline-block;
+      min-width: 84px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .copyright {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .footer-links a:hover {
+      background: #1e5eff;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .box-world {
+        grid-template-columns: 1fr;
+      }
+      .keyword-list {
+        grid-template-columns: 1fr;
+      }
+      .box-brand {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .brand-dl {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .identity-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gnb {
+        display: none;
+      }
+      .story-banner {
+        padding: 44px 24px;
+      }
+      .banner-title {
+        font-size: 2rem;
+      }
+      .identity-list,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-banner,
+      .modal-body {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="header-wrap">
+      <a href="#" class="logo">
+        <span class="logo-badge">C</span>
+        <span>DONGEUN.DEV</span>
+      </a>
+
+      <nav class="gnb">
+        <a href="#vision" class="active">소개 &amp; 비전</a>
+        <a href="#profile">프로필</a>
+        <a href="#identity">핵심 역량</a>
+        <a href="#projects">프로젝트</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="region-tag">경남 · 서울</span>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="테마 전환" title="라이트/다크 모드 전환">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="iconSun" style="display:none;" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="iconMoon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn-header">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <div class="container">
+      <div class="page-header">
+        <span class="page-eyebrow">UNDERGRADUATE PORTFOLIO</span>
+        <h1 class="page-title">나만의 코딩 항해기</h1>
+      </div>
+
+      <section class="story-banner" style="padding: 64px 48px;">
+        <div class="banner-inner">
+          <p class="banner-desc">
+            불편함을 자동화하는 작은 도구에서 시작해, 동료와 함께 문제를 해결하는 소프트웨어까지.<br />
+            기본 원리를 파고들며 나만의 항로를 개척하는 컴퓨터공학부 학부생 김동은입니다.
+          </p>
+          <h2 class="banner-title">'Code Your Journey'</h2>
+          <div class="banner-cta-group">
+            <a href="#projects" class="btn-primary">프로젝트 둘러보기 →</a>
+            <a href="https://github.com/dukimi" target="_blank" rel="noreferrer" class="btn-secondary">GitHub 바로가기</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 1: VISION / KEYWORDS -->
+    <section id="vision" class="section-intro">
+      <div class="container">
+        <div class="sec-header">
+          <h2>Exploring Together</h2>
+          <span class="sec-title-sub">기초 위에 유용한 도구를 설계하면서 지속 가능한 성장을 이어갑니다.</span>
+        </div>
+
+        <div class="box-world">
+          <ul class="keyword-list">
+            <li class="keyword">
+              <div class="key-tit">
+                <strong>도전적</strong>
+                <span>원리 중심 도전</span>
+              </div>
+              <p class="key-txt">
+                메모리 구조, 포인터, 네트워크 이해 등 어떻게 동작하는지 끝까지 알아냅니다.
+              </p>
+            </li>
+            <li class="keyword">
+              <div class="key-tit">
+                <strong>성장</strong>
+                <span>꾸준한 기록과 성장</span>
+              </div>
+              <p class="key-txt">
+                전공 수업과 개인 개발을 하면서 어려운 부분을 정리 후, 더 나은 방법을 고민하면서 매일 성장합니다.
+              </p>
+            </li>
+            <li class="keyword">
+              <div class="key-tit">
+                <strong>발견</strong>
+                <span>불편함 속 문제 발견</span>
+              </div>
+              <p class="key-txt">
+                일상과 개발 환경의 반복 작업을 확인해서 모드와 자동화 툴로 직접 해결책을 만들어 냅니다.
+              </p>
+            </li>
+          </ul>
+
+          <div class="keyword-main">
+            <strong>Building <br />Useful Tools</strong>
+            <span>계속해서 배우며,<br />성장하는 인재형 개발자</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PROFILE / BRAND -->
+    <section id="profile">
+      <div class="container">
+        <div class="sec-header">
+          <h3>PROFILE</h3>
+          <span class="sec-title-sub">학업과 실전 개발을 병행하며 쌓아온 기본 정보입니다.</span>
+        </div>
+
+        <div class="box-brand">
+          <div class="brand-emblem">
+            <div class="emblem-code">&lt;Dev /&gt;</div>
+            <div class="emblem-sub">Computer Science</div>
+          </div>
+
+          <dl class="brand-dl">
+            <dt>이름 / 소속</dt>
+            <dd>김동은 · 경남대학교 컴퓨터공학부</dd>
+
+            <dt>슬로건</dt>
+            <dd>Code Your Journey — 직접 부딪히며 나만의 방법을 찾아라</dd>
+
+            <dt>학업 성과</dt>
+            <dd>2026학년도 1학기 전 과목 A+ (성적 우수 전액 장학금 수혜)</dd>
+
+            <dt>관심 분야</dt>
+            <dd>시스템/애플리케이션 개발, 게임 서버 플러그인 및 유틸리티 도구</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: IDENTITY / TECH STACK -->
+    <section id="identity" class="section-identity">
+      <div class="container">
+        <div class="sec-header">
+          <h3>TECH &amp; IDENTITY</h3>
+          <span class="sec-title-sub">주로 다루는 코딩 언어와 개발 영역입니다.</span>
+        </div>
+
+        <ul class="identity-list">
+          <li>
+            <div class="id-icon">C</div>
+            <strong>C</strong>
+            <span>포인터·파일 입출력 제어 및 자료구조·암호화 알고리즘 구현</span>
+          </li>
+          <li>
+            <div class="id-icon">Java</div>
+            <strong>Java / Minecraft</strong>
+            <span>Bukkit·Paper 서버 미니게임 플러그인 및 클라이언트 유틸리티 모드</span>
+          </li>
+          <li>
+            <div class="id-icon">C#</div>
+            <strong>C# / .NET</strong>
+            <span>WinForms 기반 모드팩 자동 설치 인스톨러 및 데스크톱 도구</span>
+          </li>
+          <li>
+            <div class="id-icon">Py</div>
+            <strong>Python / Web</strong>
+            <span>JSON 데이터 직렬화 기반 콘솔 애플리케이션 및 웹 UI 설계</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-header">
+          <h3>PROJECTS</h3>
+          <span class="sec-title-sub">직접 기획하고 구현한 주요 GitHub 프로젝트 아카이브입니다. 카드를 클릭하면 상세 내용을 확인할 수 있습니다.</span>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">전체보기</button>
+          <button class="filter-btn" data-filter="tool">유틸리티 · 도구</button>
+          <button class="filter-btn" data-filter="game">게임 · 서버</button>
+          <button class="filter-btn" data-filter="app">콘솔 · 알고리즘</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="story-card" data-category="tool" data-project-id="01" tabindex="0" role="button" aria-label="Location Copy 상세 보기">
+            <div class="card-image-box blue-grad">
+              <span class="num-badge">#01</span>
+              <div class="card-visual-title">Location Copy</div>
+              <span class="detail-hint">상세 보기 →</span>
+            </div>
+            <div class="card-text-box">
+              <div>
+                <h4>마인크래프트 좌표 원클릭 복사 모드</h4>
+                <p>단축키 한 번으로 현재 X, Y, Z 좌표와 월드 이름을 클립보드에 즉시 복사하고 출력 형식을 세밀하게 커스터마이징할 수 있는 모드입니다.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Java</span>
+                <span class="tag">Minecraft Mod</span>
+                <span class="tag">ModMenu</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card" data-category="game" data-project-id="02" tabindex="0" role="button" aria-label="좀비 서바이벌 플러그인 상세 보기">
+            <div class="card-image-box indigo-grad">
+              <span class="num-badge">#02</span>
+              <div class="card-visual-title">Zombie Survival Plugin</div>
+              <span class="detail-hint">상세 보기 →</span>
+            </div>
+            <div class="card-text-box">
+              <div>
+                <h4>좀비 서바이벌 미니게임 플러그인</h4>
+                <p>생존자와 좀비 진영으로 나뉘어 목표 아이템 확보 및 감염 추격전을 벌이는 비대칭 팀 PvP 서버 플러그인입니다.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Java</span>
+                <span class="tag">Bukkit / Paper API</span>
+                <span class="tag">Minigame</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card" data-category="tool" data-project-id="03" tabindex="0" role="button" aria-label="Modpack Auto Installer 상세 보기">
+            <div class="card-image-box">
+              <span class="num-badge">#03</span>
+              <div class="card-visual-title">Modpack Auto Installer</div>
+              <span class="detail-hint">상세 보기 →</span>
+            </div>
+            <div class="card-text-box">
+              <div>
+                <h4>원클릭 모드팩 자동 설치기</h4>
+                <p>Java 21 런타임 자동 감지 및 진행률 UI를 제공해 모드에 대해 잘 모르는 친구들도 쉽게 서버에 접속할 수 있도록 만든 인스톨러입니다.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">C#</span>
+                <span class="tag">WinForms</span>
+                <span class="tag">Automation</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card" data-category="game" data-project-id="04" tabindex="0" role="button" aria-label="데스매치 배틀로얄 플러그인 상세 보기">
+            <div class="card-image-box emerald-grad">
+              <span class="num-badge">#04</span>
+              <div class="card-visual-title">DeathMatch Plugin</div>
+              <span class="detail-hint">상세 보기 →</span>
+            </div>
+            <div class="card-text-box">
+              <div>
+                <h4>자기장 축소 기반 데스매치 플러그인</h4>
+                <p>단계별 월드보더 자기장 축소와 목숨 카운트 시스템을 결합해 최후의 1인을 가리는 배틀로얄형 서버 플러그인입니다.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Java</span>
+                <span class="tag">Bukkit / Paper API</span>
+                <span class="tag">WorldBorder</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card" data-category="app" data-project-id="05" tabindex="0" role="button" aria-label="한국 지명 맞추기 퀴즈 상세 보기">
+            <div class="card-image-box blue-grad">
+              <span class="num-badge">#05</span>
+              <div class="card-visual-title">Korea Location Quiz</div>
+              <span class="detail-hint">상세 보기 →</span>
+            </div>
+            <div class="card-text-box">
+              <div>
+                <h4>한국 지명 맞추기 콘솔 퀴즈</h4>
+                <p>JSON 기반 문제 은행 관리, 힌트 제공, 최고 점수 및 회차별 플레이 기록 저장 기능을 갖춘 파이썬 콘솔 퀴즈 프로그램입니다.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">JSON</span>
+                <span class="tag">OOP</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card" data-category="app" data-project-id="06" tabindex="0" role="button" aria-label="치환 방식 암호화/복호화 프로그램 상세 보기">
+            <div class="card-image-box indigo-grad">
+              <span class="num-badge">#06</span>
+              <div class="card-visual-title">치환 방식 암호화/복호화 프로그램</div>
+              <span class="detail-hint">상세 보기 →</span>
+            </div>
+            <div class="card-text-box">
+              <div>
+                <h4>암호화와 복호화 실습</h4>
+                <p>파일을 치환 방식으로 암호화하고 복호화하는 학습용 애플리케이션입니다.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">C</span>
+                <span class="tag">Visual Studio</span>
+                <span class="tag">Console</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div id="modalBanner" class="modal-banner">
+        <button type="button" id="modalCloseTop" class="modal-close" aria-label="모달 닫기">&times;</button>
+        <span id="modalBadge" class="modal-badge">#01</span>
+        <h3 id="modalTitle" class="modal-title">프로젝트 제목</h3>
+        <p id="modalSubtitle" class="modal-subtitle">프로젝트 부제목</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <span class="modal-section-label">프로젝트 개요</span>
+          <p id="modalOverview" class="modal-overview"></p>
+        </div>
+
+        <div class="modal-section">
+          <span class="modal-section-label">핵심 개발 포인트 &amp; 구현 특징</span>
+          <ul id="modalPoints" class="modal-points"></ul>
+        </div>
+
+        <div class="modal-footer">
+          <div id="modalTags" class="tag-row"></div>
+          <div class="modal-actions">
+            <a id="modalGithubLink" href="https://github.com/dukimi" target="_blank" rel="noreferrer" class="btn-modal-github">
+              GitHub 저장소 →
+            </a>
+            <button type="button" id="modalCloseBottom" class="btn-modal-close">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CTA BUTTON -->
+  <div class="floating-banner">
+    <button type="button" class="banner-btn-apply" onclick="location.href='#contact'">
+      협업 · 문의하기
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-wrap">
+      <div>
+        <a href="#" class="footer-logo">DONGEUN.DEV</a>
+        <ul class="addr-list">
+          <li><span class="label">소속</span><span>경남대학교 컴퓨터공학부</span></li>
+          <li><span class="label">활동 거점</span><span>주: 경상남도 창원시 마산합포구(대학) / 부: 서울특별시 은평구(본가)</span></li>
+          <li><span class="label">이메일</span><span><a href="mailto:dongen9222@gmail.com">dongen9222@gmail.com</a></span></li>
+        </ul>
+        <p class="copyright">Copyright © 2026 Kim Dongeun.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/dukimi" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#vision">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 라이트 / 다크 모드 전환 (localStorage + 시스템 설정 연동)
+    const themeToggle = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.body.classList.add('theme-dark');
+        iconSun.style.display = 'block';
+        iconMoon.style.display = 'none';
+      } else {
+        document.body.classList.remove('theme-dark');
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'block';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.classList.contains('theme-dark');
+      const nextTheme = isDark ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
+
+    // 2. 프로젝트 상세 모달 데이터
+    const projectDetails = {
+      '01': {
+        badge: '#01 · 유틸리티 · 도구',
+        bannerClass: 'blue-grad',
+        title: 'Location Copy',
+        subtitle: '마인크래프트 좌표 원클릭 복사 클라이언트 모드',
+        overview: '게임 플레이 중 단축키 한 번으로 현재 위치 좌표(X, Y, Z)와 월드 이름을 클립보드에 즉시 복사해 팀원과의 위치 공유 및 서버 관리를 편리하게 만들어주는 모드입니다.',
+        devPoints: [
+          '단축키 기반 원클릭 클립보드 복사 및 버전 호환 대응: 단축키(B 키) 입력만으로 현재 좌표와 차원 이름을 즉시 복사하며, 마인크래프트 v1.21.6의 Quick Actions(G 키) 기본 키 충돌 문제를 해결하기 위해 기본 키 바인딩을 개선했습니다.',
+          'Advanced 포맷 커스터마이징 엔진: %.nf 소수점 자리수 지정과 x, y, z, worldName 토큰 조합을 지원해 정수형 좌표 출력이나 특정 축(예: X, Z만 표시) 선택 출력을 자유롭게 구성할 수 있도록 설계했습니다.',
+          'ModMenu 및 프로퍼티 설정 이중 지원: 인게임 단축키(I) 및 ModMenu GUI 설정 화면과 더불어 LocationCopy.properties 파일 직접 편집 및 잘못된 포맷 입력 시 자동 복구 안정성을 확보했습니다.'
+        ],
+        tags: ['Java', 'Minecraft Mod', 'ModMenu'],
+        githubUrl: 'https://github.com/dukimi/locationcopy'
+      },
+      '02': {
+        badge: '#02 · 게임 · 서버',
+        bannerClass: 'indigo-grad',
+        title: 'Zombie Survival Plugin',
+        subtitle: '비대칭 팀 추격전 & 아이템 확보 미니게임 플러그인',
+        overview: '플레이어가 생존자와 좀비 진영으로 나뉘어 목표 아이템을 중앙 상자에 반입하거나 모든 생존자를 감염시키는 긴장감 넘치는 서바이벌 미니게임 서버 플러그인입니다.',
+        devPoints: [
+          '비율 기반 진영 배정 및 간접 피격 감염 판정: 설정된 비율(기본 40%)에 따라 팀을 자동 분배하고, 직접 타격뿐 아니라 lastDamager와 피격 타임스탬프(10초)를 추적해 낙사 등 간접 사망 시에도 좀비 감염이 정확히 판정되도록 구현했습니다.',
+          '중앙 목표 상자 보호 및 승리 판정 시스템: 중앙 좌표(0, ~, 0) 상자의 파괴·폭발·화재·블록 물리 변형 이벤트를 전면 차단하고, 지정된 목표 아이템 투입 시 즉시 생존자 팀 승리를 처리하도록 설계했습니다.',
+          '전용 팀 채팅 및 탭 목록·스코어보드 동기화: /teamchat과 /allchat 명령어로 진영별 비밀 소통을 지원하고, 생존자/좀비 접두사 및 스코어보드 팀 색상을 실시간으로 동기화했습니다.'
+        ],
+        tags: ['Java', 'Bukkit / Paper API', 'Minigame'],
+        githubUrl: 'https://github.com/dukimi/Survival-Diary'
+      },
+      '03': {
+        badge: '#03 · 유틸리티 · 도구',
+        bannerClass: '',
+        title: 'Modpack Auto Installer',
+        subtitle: '원클릭 모드팩 자동 설치기',
+        overview: 'Java 21 런타임 자동 감지 및 진행률 UI를 제공해 모드에 대해 잘 모르는 친구들도 쉽게 서버에 접속할 수 있도록 만든 인스톨러입니다.',
+        devPoints: [
+          'Java 21 환경 자동 탐지 및 무인 설치: 시스템 내 설치된 JDK 경로와 버전을 자동 검증하고, 미설치 환경에서는 호환 런타임을 자동으로 구성해 실행 오류를 사전에 차단했습니다.',
+          '원격 매니페스트(modpack.json) 기반 증분 동기화: 서버의 최신 모드 목록과 로컬 디렉터리를 비교해 신규 모드는 내려받고 구버전 파일은 자동 정리하며, 기존 사용자 설정(options.txt)은 그대로 보존했습니다.',
+          '사전 안전 검사 및 진행률 피드백: 설치 전 인터넷 연결 상태와 마인크래프트 클라이언트 중복 실행 여부를 체크해 파일 충돌을 방지하고 비동기 진행률 UI로 설치 상태를 직관적으로 안내했습니다.'
+        ],
+        tags: ['C#', 'WinForms', 'Automation'],
+        githubUrl: 'https://github.com/dukimi/gyuminServerAutoInstaller'
+      },
+      '04': {
+        badge: '#04 · 게임 · 서버',
+        bannerClass: 'emerald-grad',
+        title: 'DeathMatch Plugin',
+        subtitle: '단계별 자기장 축소 기반 데스매치 플러그인',
+        overview: '랜덤 지정된 안전 구역을 중심으로 주기적으로 축소되는 자기장 속에서 제한된 목숨을 걸고 최후의 1인이 될 때까지 경쟁하는 배틀로얄형 서버 플러그인입니다.',
+        devPoints: [
+          'WorldBorder 기반 단계별 자기장 축소 및 알림 스케줄러: 3분 주기로 자기장 크기를 100블록씩 줄이고 남은 시간(180초~1초) 카운트다운 알림을 전송하며, 크기 1 이하 도달 시 전원 목숨 1 고정 및 지속 대미지를 적용했습니다.',
+          '실시간 스코어보드 잔여 목숨 및 탈락 관전 전환: 플레이어별 목숨(maxDeaths)을 사이드바 스코어보드에 실시간 표시하고, 목숨 소진 시 즉시 관전 모드(SPECTATOR)로 전환해 최후의 생존자 1인을 자동 판정했습니다.',
+          '안전 스폰 좌표 탐색 및 공정성 제어: 월드보더 경계 충돌 여부를 검증하는 랜덤 텔레포트 알고리즘을 구현하고, 게임 중 스폰 변경 명령어(/spawnpoint, /setworldspawn)를 차단했습니다.'
+        ],
+        tags: ['Java', 'Bukkit / Paper API', 'WorldBorder'],
+        githubUrl: 'https://github.com/dukimi/deathMatchPlugin'
+      },
+      '05': {
+        badge: '#05 · 콘솔 · 알고리즘',
+        bannerClass: 'blue-grad',
+        title: 'Korea Location Quiz',
+        subtitle: 'JSON 데이터 영속성을 지원하는 한국 지명 퀴즈 애플리케이션',
+        overview: '대한민국의 주요 지명과 행정구역 문제를 풀고, 사용자가 직접 문제를 추가·삭제하며 최고 점수와 회차별 기록을 관리할 수 있는 파이썬 콘솔 퀴즈 애플리케이션입니다.',
+        devPoints: [
+          '객체지향 구조(Quiz, QuizGame) 기반 게임 루프 설계: 개별 문항 모델과 메뉴·채점·기록 관리를 담당하는 게임 컨트롤러 클래스를 분리해 유지보수성과 기능 확장성을 높였습니다.',
+          '비복원 랜덤 출제 및 실시간 힌트 시스템: random.sample을 활용해 설정한 문항 수만큼 중복 없이 문제를 출제하고, 풀이 중 h 입력 시 문항별 맞춤 힌트를 확인할 수 있도록 구현했습니다.',
+          'JSON 파일 기반 상태 직렬화 및 예외 처리: 퀴즈 목록, 최고 점수, 회차별 점수 이력을 state.json에 UTF-8 인코딩으로 자동 저장하고, 파일 누락 및 JSON 손상 예외 상황에서도 기본 문제 은행으로 안전하게 복구됩니다.'
+        ],
+        tags: ['Python', 'JSON', 'OOP'],
+        githubUrl: 'https://github.com/dukimi/korea-location-quiz'
+      },
+      '06': {
+        badge: '#06 · 콘솔 · 알고리즘',
+        bannerClass: 'indigo-grad',
+        title: '치환 방식 암호화/복호화 프로그램',
+        subtitle: '암호화와 복호화 실습',
+        overview: '파일을 치환 방식으로 암호화하고 복호화하는 학습용 애플리케이션입니다.',
+        devPoints: [
+          '사용자가 준비한 치환 규칙(TXT)을 불러와 텍스트 파일의 영문자를 다른 영문자로 바꾸는 콘솔 기반 암호화, 복호화 프로그램입니다.',
+          '영문 대·소문자를 치환하고 그 외 문자는 원본 유지를 하게 제작했습니다.',
+          '키 파일 제외, 입력·출력 경로 검사, 기존 파일 덮어쓰기 확인 기능을 구현했습니다.'
+        ],
+        tags: ['C', 'Visual Studio', 'Console'],
+        githubUrl: 'https://github.com/dukimi/Crypt_CLanguage_Mini_Project'
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalBanner = document.getElementById('modalBanner');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalOverview = document.getElementById('modalOverview');
+    const modalPoints = document.getElementById('modalPoints');
+    const modalTags = document.getElementById('modalTags');
+    const modalGithubLink = document.getElementById('modalGithubLink');
+    const modalCloseTop = document.getElementById('modalCloseTop');
+    const modalCloseBottom = document.getElementById('modalCloseBottom');
+
+    let lastFocusedCard = null;
+
+    function openProjectModal(projectId, triggerEl) {
+      const data = projectDetails[projectId];
+      if (!data) return;
+
+      lastFocusedCard = triggerEl || null;
+
+      modalBanner.className = 'modal-banner' + (data.bannerClass ? ` ${data.bannerClass}` : '');
+      modalBadge.textContent = data.badge;
+      modalTitle.textContent = data.title;
+      modalSubtitle.textContent = data.subtitle;
+      modalOverview.textContent = data.overview;
+
+      modalPoints.innerHTML = data.devPoints
+        .map(point => `<li>${point}</li>`)
+        .join('');
+
+      modalTags.innerHTML = data.tags
+        .map(tag => `<span class="tag">${tag}</span>`)
+        .join('');
+
+      modalGithubLink.href = data.githubUrl;
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modalCloseTop.focus();
+    }
+
+    function closeProjectModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedCard) {
+        lastFocusedCard.focus();
+      }
+    }
+
+    // 3. 프로젝트 카테고리 필터링 & 카드 클릭 이벤트
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.story-card');
+
+    cards.forEach(card => {
+      const projectId = card.dataset.projectId;
+      card.addEventListener('click', () => openProjectModal(projectId, card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProjectModal(projectId, card);
+        }
+      });
+    });
+
+    modalCloseTop.addEventListener('click', closeProjectModal);
+    modalCloseBottom.addEventListener('click', closeProjectModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeProjectModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeProjectModal();
+      }
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. 스크롤 시 상단 네비게이션 활성화 표시
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.gnb a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
